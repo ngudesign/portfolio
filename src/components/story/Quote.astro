@@ -1,0 +1,11 @@
+---
+// Story block: a pull quote
+interface Props { text?: string; by?: string }
+const { text, by } = Astro.props;
+---
+{text && (
+  <blockquote class="cs-quote">
+    <p>“{text}”</p>
+    {by && <footer>{by}</footer>}
+  </blockquote>
+)}

@@ -47,7 +47,9 @@ const year = new Date().getFullYear();
     </aside>
 
     <main class="content">
-      <slot />
+      <div class="page-body">
+        <slot />
+      </div>
 
       <footer class="footer">
         <div class="footer-meta">

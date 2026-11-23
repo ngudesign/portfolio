@@ -1,0 +1,24 @@
+---
+// Small padlock, drawn in the current text color
+interface Props {
+  class?: string;
+  /** Spoken by screen readers; leave out when the lock is purely decorative */
+  label?: string;
+}
+const { class: className, label } = Astro.props;
+---
+<svg
+  class:list={['lock-icon', className]}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+>
+  <rect x="5" y="11" width="14" height="9" rx="2" />
+  <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+</svg>

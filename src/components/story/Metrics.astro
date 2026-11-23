@@ -1,0 +1,21 @@
+---
+// Story block: up to three big numbers with labels
+interface Props {
+  value1?: string; label1?: string;
+  value2?: string; label2?: string;
+  value3?: string; label3?: string;
+}
+const p = Astro.props;
+const items = [
+  [p.value1, p.label1],
+  [p.value2, p.label2],
+  [p.value3, p.label3],
+].filter(([value]) => value);
+---
+{items.length > 0 && (
+  <ul class="cs-metrics">
+    {items.map(([value, label]) => (
+      <li><span class="cs-metric-num">{value}</span><span class="cs-metric-label">{label}</span></li>
+    ))}
+  </ul>
+)}

@@ -1,0 +1,29 @@
+{
+  "lede": "A product designer based in City, currently shaping tools that help teams do their best work.",
+  "portraitAlt": "Portrait of Lisa Nguyen",
+  "background": "I've spent the last eight years designing digital products across fintech, healthcare, and productivity software. I started in visual design, moved into interaction design, and now lead end-to-end product work — from framing the problem to sweating the final details.\n\nI care about clarity over cleverness. My best work comes from close collaboration with engineers and product partners, a habit of testing early, and a willingness to throw away the first idea.\n\nOutside of work, you'll find me reading, cooking for friends, or wandering a new city with a film camera.",
+  "experience": [
+    {
+      "role": "Senior Product Designer, Company A",
+      "years": "2023 — Now"
+    },
+    {
+      "role": "Product Designer, Company B",
+      "years": "2020 — 2023"
+    },
+    {
+      "role": "UX Designer, Company C",
+      "years": "2018 — 2020"
+    },
+    {
+      "role": "Visual Designer, Studio D",
+      "years": "2016 — 2018"
+    }
+  ],
+  "capabilities": [
+    "Product strategy & discovery",
+    "Interaction & visual design",
+    "Design systems",
+    "Prototyping & user research"
+  ]
+}

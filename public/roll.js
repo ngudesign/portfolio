@@ -13,20 +13,25 @@
     return frag;
   }
 
-  document.querySelectorAll(".ul").forEach(ul => {
-    const text = ul.textContent;
-    ul.textContent = "";
-    ul.classList.add("roll");
+  // Exposed so content revealed later (an unlocked case study) gets it too
+  window.initRoll = function (root) {
+    (root || document).querySelectorAll(".ul:not(.roll)").forEach(ul => {
+      const text = ul.textContent;
+      ul.textContent = "";
+      ul.classList.add("roll");
 
-    const front = document.createElement("span");
-    front.className = "roll-a";
-    front.appendChild(letters(text));
+      const front = document.createElement("span");
+      front.className = "roll-a";
+      front.appendChild(letters(text));
 
-    const back = document.createElement("span");
-    back.className = "roll-b";
-    back.setAttribute("aria-hidden", "true");
-    back.appendChild(letters(text));
+      const back = document.createElement("span");
+      back.className = "roll-b";
+      back.setAttribute("aria-hidden", "true");
+      back.appendChild(letters(text));
 
-    ul.append(front, back);
-  });
+      ul.append(front, back);
+    });
+  };
+
+  window.initRoll(document);
 })();
