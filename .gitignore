@@ -9,3 +9,6 @@ public/tools/
 # Editor and Claude settings
 .claude/
 .DS_Store
+
+# Password for protected case studies: never commit this
+.portfolio-password

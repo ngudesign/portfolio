@@ -1,0 +1,24 @@
+{
+  "lede": "",
+  "portraitAlt": "Lisa Nguyen in profile, looking at posters on a bright yellow mural wall",
+  "background": "I'm a senior product designer based in Boston.\n\nGood design starts with connecting with people: both the ones who use the product and the ones who build it! I advocate for the customer and look for ways to make their workflow easier while keeping the business goals in mind.\n\nMy special sauce is lean research, sparking conversations with people through user interviews, team collaboration, and facilitating workshops that turn problems into themes.\n\nIn my free time, you'll find me dancing, reading, watching a theater performance, exploring the food scene, and traveling.",
+  "experience": [
+    {
+      "role": "Klaviyo",
+      "years": "2021 - 2026"
+    },
+    {
+      "role": "PTC, Vuforia",
+      "years": "2021"
+    },
+    {
+      "role": "Thinkful",
+      "years": "2020 - 2021"
+    },
+    {
+      "role": "Janeiro Digital",
+      "years": "2019 - 2020"
+    }
+  ],
+  "portrait": "/images/about/portrait.jpg"
+}

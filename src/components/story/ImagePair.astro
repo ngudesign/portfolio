@@ -1,0 +1,13 @@
+---
+// Story block: two images side by side
+import Figure from '../Figure.astro';
+interface Props {
+  firstSrc?: string; firstAlt?: string; firstCaption?: string;
+  secondSrc?: string; secondAlt?: string; secondCaption?: string;
+}
+const p = Astro.props;
+---
+<div class="cs-grid">
+  <Figure src={p.firstSrc} alt={p.firstAlt} caption={p.firstCaption} />
+  <Figure src={p.secondSrc} alt={p.secondAlt} caption={p.secondCaption} />
+</div>

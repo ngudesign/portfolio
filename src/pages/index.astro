@@ -1,28 +1,57 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
+import { byline, getProjects } from '../lib/projects';
 import { url } from '../lib/url';
+// Edited in Keystatic → Pages → Work page intro
+import home from '../content/pages/home.json';
 
-// Every file in src/content/work/ becomes a project, listed by its `order`
-const projects = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+// Saved headline, to paste back into the editor (Work page intro → Headline):
+// Designing products by *connecting* the people who *build them* with the people who *use them*.
+// Words wrapped in *asterisks* in the headline are shown in italics
+const escape = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const headlineHtml = escape(home.headline).replace(/\*([^*]+)\*/g, '<em>$1</em>');
+
+const projects = await getProjects();
 ---
-<BaseLayout title="Work — Lisa Nguyen" active="work">
-  <header class="intro">
-    <p class="eyebrow">Product Designer</p>
-    <h1>Designing calm, considered products for complex problems.</h1>
-    <p class="lede">I'm a product designer who turns tangled workflows into clear, human experiences. I work at the intersection of research, systems thinking, and craft — from first sketch to shipped detail.</p>
-  </header>
+<BaseLayout title="Work — Lisa Nguyen">
+  {/* No headline: projects start at the top, and screen readers still get a page heading */}
+  {headlineHtml
+    ? <header class="intro intro--wide">
+        {home.eyebrow && <p class="eyebrow">{home.eyebrow}</p>}
+        <h1 set:html={headlineHtml} />
+      </header>
+    : <h1 class="visually-hidden">Lisa Nguyen, selected work</h1>}
 
-  <section class="projects" aria-label="Selected work">
-    {projects.map((project) => (
-      <article class="project">
-        <a href={url(`/work/${project.id}/`)}>
-          <h2 class="project-title"><span class="ul">{project.data.title}</span> <span class="project-arrow" aria-hidden="true">→</span></h2>
-          {project.data.cover?.src
-            ? <img class="project-image" src={url(project.data.cover.src)} alt={project.data.cover.alt} />
-            : <div class="project-image" role="img" aria-label={`Placeholder image for ${project.data.title}`}></div>}
-        </a>
-      </article>
-    ))}
+  <section class:list={['projects', { 'projects--top': !headlineHtml }]} aria-label="Selected work">
+    {projects.map((project) => {
+      const d = project.data;
+      // Coming soon: the same card, without the link
+      const Card = d.comingSoon ? 'div' : 'a';
+      return (
+        <article class="project">
+          <Card href={d.comingSoon ? undefined : url(`/work/${project.id}/`)}>
+            <h2 class="project-title">
+              <span class="ul">{d.title}</span>{!d.comingSoon && <span class="project-arrow" aria-hidden="true">→</span>}
+            </h2>
+            {d.summary && <p class="project-summary">{d.summary}</p>}
+            <p class="project-meta">{byline(d)}</p>
+            <div class="project-frame">
+              {d.cover
+                ? <img class="project-image" src={url(d.cover)} alt={d.coverAlt || `Cover image for ${d.title}`} />
+                : <div class="project-image"></div>}
+              {d.comingSoon && (
+                <p class="coming-soon">
+                  Coming soon
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>
+                </p>
+              )}
+            </div>
+          </Card>
+        </article>
+      );
+    })}
   </section>
 </BaseLayout>

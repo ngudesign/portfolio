@@ -1,16 +1,17 @@
 ---
-// One case study image with an optional caption.
+// One case study image with an optional caption. Also the story's Image block.
 // Without a `src`, it shows the gray placeholder block.
 import { url } from '../lib/url';
 
 interface Props {
   src?: string;
-  alt: string;
+  alt?: string;
   caption?: string;
   class?: string;
 }
 
-const { src, alt, caption, class: className } = Astro.props;
+const { src, caption, class: className } = Astro.props;
+const alt = Astro.props.alt || 'image';
 ---
 <figure class:list={['cs-figure', className]}>
   {src
