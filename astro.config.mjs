@@ -8,11 +8,8 @@ import keystatic from '@keystatic/astro';
 // Builds stay a plain static site with no editor or server code.
 const isDev = process.argv.includes('dev');
 
-// When the site goes live on GitHub Pages at ngudesignwork.github.io/portfolio,
-// add these two lines inside defineConfig so every link gets the /portfolio prefix:
-//   site: 'https://ngudesignwork.github.io',
-//   base: '/portfolio',
 export default defineConfig({
+  site: 'https://www.ngu.design',
   integrations: [react(), markdoc(), ...(isDev ? [keystatic()] : [])],
   // Hide Astro's floating developer toolbar in the local preview
   devToolbar: { enabled: false },

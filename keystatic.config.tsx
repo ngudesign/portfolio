@@ -12,9 +12,9 @@ const workImage = (label: string) =>
 const storyBlocks = {
   section: wrapper({
     label: 'Section',
-    description: 'A titled part of the story: label on the left, text on the right',
+    description: 'A titled part of the story: title above its text',
     schema: {
-      title: fields.text({ label: 'Section title', description: 'Short label, e.g. Overview, Problem, Outcome' }),
+      title: fields.text({ label: 'Section title', description: 'Short label, e.g. Outcome, Process, Solution' }),
     },
   }),
   figure: block({
@@ -84,9 +84,10 @@ export default config({
           slug: { label: 'Web address', description: 'Becomes /work/your-address/' },
         }),
         order: fields.integer({ label: 'Position on the Work page', description: '1 = first', defaultValue: 1 }),
-        protected: fields.checkbox({
-          label: 'Password protected',
-          description: 'Visitors need the password to read this case study',
+
+        comingSoon: fields.checkbox({
+          label: 'Coming soon',
+          description: 'Lists the project without letting visitors open the case study. You can still open it at localhost.',
           defaultValue: false,
         }),
 
@@ -95,9 +96,10 @@ export default config({
 
         company: fields.text({ label: 'Company' }),
         year: fields.text({ label: 'Year' }),
-        summary: fields.text({ label: 'One-sentence summary', multiline: true }),
+        summary: fields.text({ label: 'Description', description: 'Shown under the title on the Work page and under the title on the case study', multiline: true }),
 
-        role: fields.text({ label: 'Role' }),
+        overview: fields.text({ label: 'Overview (left column)', description: 'Two or three short sentences', multiline: true }),
+        problem: fields.text({ label: 'Problem (left column)', description: 'What needed solving, in two or three short sentences', multiline: true }),
         team: fields.text({ label: 'Team' }),
         timeline: fields.text({ label: 'Timeline' }),
         platform: fields.text({ label: 'Platform' }),
@@ -124,8 +126,8 @@ export default config({
       format: { data: 'json' },
       schema: {
         eyebrow: fields.text({ label: 'Small label above the headline' }),
-        headline: fields.text({ label: 'Headline', multiline: true }),
-        intro: fields.text({ label: 'Intro paragraph', multiline: true }),
+        headline: fields.text({ label: 'Headline', description: 'Wrap words in *asterisks* to show them in italics', multiline: true }),
+        intro: fields.text({ label: 'Short bio in the sidebar', multiline: true }),
       },
     }),
 
@@ -135,7 +137,7 @@ export default config({
       format: { data: 'json' },
       schema: {
         lede: fields.text({ label: 'Line under "Hi, I\'m Lisa."', multiline: true }),
-        portrait: fields.image({ label: 'Portrait', directory: 'public/images/about', publicPath: '/images/about/' }),
+        portrait: fields.image({ label: 'Headshot (shown below your bio)', directory: 'public/images/about', publicPath: '/images/about/' }),
         portraitAlt: fields.text({ label: 'Describe the portrait' }),
         background: fields.text({
           label: 'Background',
@@ -144,15 +146,11 @@ export default config({
         }),
         experience: fields.array(
           fields.object({
-            role: fields.text({ label: 'Role and company', description: 'e.g. Product Designer, Company B' }),
-            years: fields.text({ label: 'Years', description: 'e.g. 2020 — 2023' }),
+            role: fields.text({ label: 'Company', description: 'e.g. Klaviyo' }),
+            years: fields.text({ label: 'Years', description: 'e.g. 2020 - 2023' }),
           }),
-          { label: 'Experience', itemLabel: (item) => item.fields.role.value || 'New role' }
+          { label: 'Experience', itemLabel: (item) => item.fields.role.value || 'New company' }
         ),
-        capabilities: fields.array(fields.text({ label: 'Capability' }), {
-          label: 'Capabilities',
-          itemLabel: (item) => item.value || 'New capability',
-        }),
       },
     }),
   },

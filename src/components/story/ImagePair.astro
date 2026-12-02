@@ -8,6 +8,6 @@ interface Props {
 const p = Astro.props;
 ---
 <div class="cs-grid">
-  <Figure src={p.firstSrc || undefined} alt={p.firstAlt || 'image'} caption={p.firstCaption || undefined} />
-  <Figure src={p.secondSrc || undefined} alt={p.secondAlt || 'image'} caption={p.secondCaption || undefined} />
+  <Figure src={p.firstSrc} alt={p.firstAlt} caption={p.firstCaption} />
+  <Figure src={p.secondSrc} alt={p.secondAlt} caption={p.secondCaption} />
 </div>

@@ -1,14 +1,15 @@
 ---
 // The case study template. Astro builds one page per file in src/content/work/.
-// Fields (title, company, role…) and the story are edited in Keystatic.
+// Fields (title, company, overview…) and the story are edited in Keystatic.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Figure from '../../components/Figure.astro';
-import PasswordGate from '../../components/PasswordGate.astro';
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { render, type CollectionEntry } from 'astro:content';
+import { byline, getProjects } from '../../lib/projects';
 import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
-  const projects = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+  // Projects marked Coming soon have no public page; they still open in `npm run dev`
+  const projects = (await getProjects()).filter((p) => import.meta.env.DEV || !p.data.comingSoon);
   // Each project links to the next one; the last loops back to the first
   return projects.map((project, i) => ({
     params: { slug: project.id },
@@ -27,40 +28,31 @@ const d = project.data;
 // The story: sections, images, quotes and metrics written in Keystatic
 const { Content } = await render(project);
 
-// Protected case studies: everything between these markers is encrypted at build time
-const LOCK_START = '<!--LOCK-START-->';
-const LOCK_END = '<!--LOCK-END-->';
-
+// Key facts in the left column (empty ones are skipped)
 const facts = [
-  ['Role', d.role],
-  ['Team', d.team],
-  ['Timeline', d.timeline],
-  ['Platform', d.platform],
-].filter(([, value]) => value);
+  { label: 'Overview', value: d.overview, wide: true },
+  { label: 'Problem', value: d.problem, wide: true },
+  { label: 'Team', value: d.team, wide: true, spaced: true },
+  { label: 'Timeline', value: d.timeline },
+  { label: 'Platform', value: d.platform },
+].filter((fact) => fact.value);
 ---
-<BaseLayout title={`${d.title} — Lisa Nguyen`} active="work">
-  <a class="back-link" href={url('/')}><span aria-hidden="true">←</span> <span class="ul">All work</span></a>
-
-  {d.protected && <PasswordGate title={d.title} />}
-  {d.protected && <Fragment set:html={LOCK_START} />}
-
+<BaseLayout title={`${d.title} — Lisa Nguyen`} showNav={false}>
   <header class="intro cs-hero">
-    <p class="eyebrow">{[d.company, d.year].filter(Boolean).join(' · ')}</p>
+    {byline(d) && <p class="cs-company">{byline(d)}</p>}
     <h1>{d.title}</h1>
     {d.summary && <p class="lede">{d.summary}</p>}
   </header>
 
   {facts.length > 0 && (
-    <dl class="cs-meta">
-      {facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+    <dl class="side-column cs-meta">
+      {facts.map(({ label, value, wide, spaced }) => <div class:list={{ 'cs-fact--wide': wide, 'cs-fact--spaced': spaced }}><dt>{label}</dt><dd>{value}</dd></div>)}
     </dl>
   )}
 
   <Figure class="cs-figure--hero" src={d.hero} alt={d.heroAlt || 'hero image of the final design'} />
 
-  <div class="story">
-    <Content />
-  </div>
+  <Content />
 
   {next.id !== project.id && (
     <nav class="cs-next" aria-label="Next project">
@@ -68,5 +60,4 @@ const facts = [
       <a href={url(`/work/${next.id}/`)} class="cs-next-link"><span class="ul">{next.data.title}</span> <span aria-hidden="true">→</span></a>
     </nav>
   )}
-  {d.protected && <Fragment set:html={LOCK_END} />}
 </BaseLayout>

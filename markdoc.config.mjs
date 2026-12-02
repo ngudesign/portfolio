@@ -8,7 +8,7 @@ export default defineMarkdocConfig({
       attributes: { title: { type: String } },
     },
     figure: {
-      render: component('./src/components/story/StoryFigure.astro'),
+      render: component('./src/components/Figure.astro'),
       selfClosing: true,
       attributes: {
         src: { type: String },

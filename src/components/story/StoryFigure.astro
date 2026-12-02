@@ -1,7 +1,0 @@
----
-// Story block: one full-width image
-import Figure from '../Figure.astro';
-interface Props { src?: string; alt?: string; caption?: string }
-const { src, alt = '', caption } = Astro.props;
----
-<Figure src={src || undefined} alt={alt || 'image'} caption={caption || undefined} />

@@ -15,7 +15,7 @@ const work = defineCollection({
     // Listing on the Work page
     title: z.string(),
     order: z.number().default(1),            // 1 = first on the Work page
-    protected: z.boolean().default(false),   // true = password needed to read it
+    comingSoon: z.boolean().default(false),  // true = listed, but the case study can't be opened
     cover: optionalImage,                    // image shown on the Work page
     coverAlt: text,
 
@@ -24,8 +24,9 @@ const work = defineCollection({
     year: z.coerce.string().default(''),
     summary: text,
 
-    // At a glance
-    role: text,
+    // Left column
+    overview: text,
+    problem: text,
     team: text,
     timeline: text,
     platform: text,
